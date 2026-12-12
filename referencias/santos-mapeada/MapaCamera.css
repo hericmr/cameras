@@ -1,0 +1,274 @@
+.modal-vertical-centered {transform:translate(0,25%) !important;-ms-transform:translate(0,25%) !important;-webkit-transform:translate(0,25%) !important;}
+.popover {font-family:"Source Sans Pro",Helvetica,Arial,sans-serif;font-style:normal;font-weight:normal;letter-spacing:normal;line-height:1.42857143;text-align:left;text-shadow:none;text-transform:none;white-space:normal;word-break:normal;word-spacing:normal;word-wrap:normal;font-size:14px !important;width:750px !important;max-width:95vw !important;min-width:min(750px,95vw) !important;height:auto;min-height:250px !important;padding:0 !important;background:#fff;border:0;border-radius:9px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.18);}
+.popover-content {padding:0 !important;}
+#divFotos {width:100%;padding:0 !important;margin:0 !important;}
+#divFotos > div {width:100% !important;height:auto !important;margin:0 !important;padding:0 !important;}
+#imgFotoC {display:block;width:100% !important;height:auto !important;max-height:520px;margin:0 !important;object-fit:contain;background:#eef4f7;}
+#imgFotoM {display:block;width:100% !important;height:auto !important;max-height:70vh;margin:0 !important;object-fit:contain;background:#eef4f7;}
+#textoCameraC,#textoCameraM {margin:0 !important;padding:11px 14px !important;color:#fff !important;background:#075474;font-weight:600;line-height:1.35;}
+#textoCameraC:before,#textoCameraM:before {content:"\f03d";font-family:FontAwesome;margin-right:8px;font-weight:normal;}
+.popover.top > .arrow:after {border-top-color:#075474 !important;}
+#barraCameraC,#barraCameraM {position:relative;width:100%;background:#075474;}
+#barraCameraC #textoCameraC,#barraCameraM #textoCameraM {padding-right:150px !important;}
+.btnFavoritoCamera {position:absolute;right:91px;top:50%;transform:translateY(-50%);width:32px;height:30px;padding:0;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.15);color:#fff;border-radius:5px;cursor:pointer;z-index:6;}
+.btnFavoritoCamera:hover,.btnFavoritoCamera:focus {background:rgba(255,255,255,.28);color:#ffd54f;outline:none;}
+.btnFavoritoCamera.favorita {color:#ffd54f;}
+.btnTopCameras {position:absolute;right:8px;top:50%;transform:translateY(-50%);border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.15);color:#fff;border-radius:5px;padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer;z-index:5;}
+.btnTopCameras:hover,.btnTopCameras:focus {background:rgba(255,255,255,.28);color:#fff;outline:none;}
+#fundoTopCameras {display:none;position:fixed;z-index:10050;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.55);}
+#painelTopCameras {position:absolute;width:950px;max-width:94vw;max-height:90vh;left:50%;top:50%;transform:translate(-50%,-50%);background:#eef4f7;border-radius:10px;overflow:hidden;box-shadow:0 15px 45px rgba(0,0,0,.45);}
+#cabecalhoTopCameras {position:relative;min-height:50px;padding:0 55px 0 16px;background:#075474;color:#fff;}
+#tituloTopCameras {display:inline-block;line-height:50px;font-size:17px;font-weight:600;}
+#resumoTopCameras {display:inline-block;margin-left:20px;font-size:12px;color:rgba(255,255,255,.85);}
+#btnFecharTopCameras {position:absolute;right:8px;top:8px;width:34px;height:34px;line-height:32px;padding:0;text-align:center;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:5px;cursor:pointer;}
+#btnFecharTopCameras:hover,#btnFecharTopCameras:focus {background:rgba(255,255,255,.15);color:#fff;outline:none;}
+#barraOpcoesTopCameras {position:relative;min-height:48px;padding:7px 105px 7px 10px;background:#fff;border-bottom:1px solid #d6e0e5;}
+#abasTopCameras {display:inline-block;}
+.abaTopCamera {border:1px solid #b9cbd4;background:#fff;color:#075474;border-radius:5px;padding:7px 11px;margin-right:4px;font-size:12px;font-weight:600;cursor:pointer;}
+.abaTopCamera:hover,.abaTopCamera:focus {background:#edf5f8;outline:none;}
+.abaTopCamera.ativa {background:#075474;border-color:#075474;color:#fff;}
+#btnAtualizarTopCameras {position:absolute;right:10px;top:7px;border:1px solid #075474;background:#fff;color:#075474;border-radius:5px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer;}
+#btnAtualizarTopCameras:hover,#btnAtualizarTopCameras:focus {background:#075474;color:#fff;outline:none;}
+#statusTopCameras {padding:7px 12px;background:#f7fafb;border-bottom:1px solid #d6e0e5;font-size:11px;font-weight:600;}
+#quantidadeAoVivoTop {color:#238636;}
+#quantidadeAoVivoTop .fa {font-size:8px;}
+#quantidadeIndisponivelTop {color:#777;}
+.separadorStatusTop {margin:0 7px;color:#aaa;}
+#listaCamerasMaisAcessadas {max-height:calc(90vh - 145px);overflow-y:auto;padding:10px;}
+.cameraMaisAcessada {position:relative;width:calc(25% - 10px);height:170px;margin:5px;float:left;background:#fff;border-radius:7px;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.22);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;}
+.cameraMaisAcessada:hover {transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.30);}
+.cameraMaisAcessadaImagem {position:relative;width:100%;height:105px;overflow:hidden;background:#dfe9ed;}
+.cameraMaisAcessadaImagem img {display:block;width:100%;height:105px;object-fit:cover;background:#eef4f7;}
+.cameraMaisAcessadaCarregando {height:105px;display:flex;align-items:center;justify-content:center;background:#eef4f7;}
+.cameraMaisAcessadaCarregando .fa {color:#075474;font-size:18px;}
+.cameraMaisAcessadaPosicao {position:absolute;left:5px;top:5px;z-index:5;min-width:27px;height:24px;line-height:24px;padding:0 5px;text-align:center;color:#fff;background:rgba(7,84,116,.94);border-radius:4px;font-size:11px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.30);}
+.cameraMaisAcessadaPrimeiro {box-shadow:0 0 0 2px #d4af37,0 3px 10px rgba(0,0,0,.28);}
+.cameraMaisAcessadaSegundo {box-shadow:0 0 0 2px #aeb4b9,0 3px 10px rgba(0,0,0,.25);}
+.cameraMaisAcessadaTerceiro {box-shadow:0 0 0 2px #b87333,0 3px 10px rgba(0,0,0,.25);}
+.cameraMaisAcessadaPrimeiro .cameraMaisAcessadaPosicao {background:#b8941f;}
+.cameraMaisAcessadaSegundo .cameraMaisAcessadaPosicao {background:#858b90;}
+.cameraMaisAcessadaTerceiro .cameraMaisAcessadaPosicao {background:#a35f2d;}
+.cameraStatusAoVivo {position:absolute;right:5px;top:5px;z-index:5;padding:3px 6px;background:rgba(35,134,54,.94);color:#fff;border-radius:4px;font-size:9px;font-weight:700;line-height:16px;}
+.cameraStatusAoVivo:before {content:"\f111";font-family:FontAwesome;font-size:6px;margin-right:4px;}
+.cameraMaisAcessadaIndisponivel {position:absolute;right:5px;top:5px;z-index:5;padding:3px 6px;background:rgba(0,0,0,.72);color:#fff;border-radius:4px;font-size:9px;font-weight:700;line-height:16px;}
+.cameraMaisAcessadaInformacoes {position:relative;height:65px;padding:6px 8px 5px 8px;background:#fff;}
+.cameraMaisAcessadaDescricao {height:34px;overflow:hidden;color:#34454d;font-size:10px;font-weight:600;line-height:17px;}
+.cameraMaisAcessadaRodape {position:absolute;left:8px;right:8px;bottom:5px;height:18px;line-height:18px;}
+.cameraMaisAcessadaContador {float:right;color:#075474;font-size:10px;font-weight:700;}
+.cameraMaisAcessadaContador .fa {margin-right:3px;}
+.cameraMaisAcessadaFavorito {float:left;color:#d29b00;font-size:12px;}
+.cameraMaisAcessadaUltimoAcesso {float:left;color:#89979d;font-size:9px;}
+#listaCamerasMaisAcessadas:after {content:"";display:table;clear:both;}
+#mensagemMaisAcessadas {padding:40px 15px;text-align:center;color:#075474;font-size:14px;}
+/* INTERFACE PÚBLICA */
+#barraPublicaCameras {position:absolute;z-index:950;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;background:rgba(255,255,255,.97);border:1px solid rgba(0,0,0,.08);border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.20);white-space:nowrap;}
+.btnPublicoCamera {display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 13px;border:0;border-radius:6px;background:transparent;color:#34454d;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap;}
+.btnPublicoCamera .fa {font-size:16px;}
+.btnPublicoCamera:hover,.btnPublicoCamera:focus {background:#eaf3fa;color:#1976d2;outline:none;}
+.btnPublicoCamera.ativo {background:#1976d2;color:#fff;box-shadow:0 2px 5px rgba(25,118,210,.30);}
+.btnPublicoCamera.ativo:hover,.btnPublicoCamera.ativo:focus {background:#1565c0;color:#fff;}
+.textoBtnPublico {display:inline-block;}
+.btnPublicoIcone {padding:7px 10px;}
+#resumoPublicoCameras {display:flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 12px;margin-left:4px;border-left:1px solid #d6e0e5;color:#34454d;font-size:11px;font-weight:600;white-space:nowrap;}
+#resumoPublicoCameras .fa {color:#19a653;font-size:9px;}
+#totalPublicoCameras {white-space:nowrap;}
+/* CONFIGURAÇÃO VISUAL DOS AGRUPAMENTOS */
+:root {
+    --camera-cluster-azul-claro:#42A5F5;
+    --camera-cluster-azul:#1976D2;
+    --camera-cluster-azul-escuro:#0754A5;
+    --camera-cluster-verde-claro:#43C97A;
+    --camera-cluster-verde:#19A653;
+    --camera-cluster-verde-escuro:#087B38;
+    --camera-cluster-branco:#FFFFFF;
+    --camera-cluster-sombra:rgba(0,30,65,0.35);
+    --camera-cluster-halo:rgba(25,118,210,0.12);
+    --camera-cluster-brilho:rgba(255,255,255,0.25);
+    --camera-cluster-sombra-texto:rgba(0,0,0,0.20);
+    --camera-cluster-raio-individual:16;
+    --camera-cluster-raio-pequeno:17;
+    --camera-cluster-raio-medio:21;
+    --camera-cluster-raio-grande:26;
+    --camera-cluster-raio-maior:32;
+    --camera-cluster-raio-maximo:37;
+    --camera-cluster-raio-favorita:11;
+    --camera-cluster-raio-favoritas:13;
+    --camera-cluster-raio-favoritas-maximo:15;
+    --camera-cluster-borda:3;
+    --camera-cluster-borda-individual:2.5;
+    --camera-cluster-borda-favorita:2.5;
+    --camera-cluster-fonte:Arial;
+    --camera-cluster-fonte-total:19;
+    --camera-cluster-fonte-total-grande:17;
+    --camera-cluster-fonte-favoritas:13;
+    --camera-cluster-fonte-favoritas-grande:11;
+    --camera-cluster-tamanho-canvas:112;
+    --camera-cluster-escala-canvas:2;
+}
+/* LEGENDA DOS AGRUPAMENTOS */
+.camera-cluster-oculto {display:none !important;}
+.camera-cluster-legenda {position:absolute;right:12px;top:65px;z-index:1000;background:rgba(255,255,255,.97);border:1px solid rgba(0,0,0,.08);border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.18);font:12px Arial,sans-serif;color:#344054;overflow:hidden;min-width:150px;pointer-events:auto;}
+.camera-cluster-legenda-titulo {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;font-weight:bold;font-size:inherit;color:var(--camera-cluster-azul-escuro);cursor:pointer;background:transparent;border:0;}
+.camera-cluster-legenda-titulo:hover {background:rgba(25,118,210,.05);}
+.camera-cluster-legenda-conteudo {padding:0 10px 8px;}
+.camera-cluster-legenda-linha {display:flex;align-items:center;min-height:35px;white-space:nowrap;font-weight:500;}
+.camera-cluster-legenda-simbolo {display:block;width:43px;height:43px;object-fit:contain;flex-shrink:0;}
+/* PAINEL DE CÂMERAS AGRUPADAS */
+.camera-cluster-painel {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:340px;max-width:90%;max-height:65%;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:12px;box-shadow:0 6px 25px rgba(0,0,0,.35);z-index:9999;font-family:Arial,sans-serif;pointer-events:auto;}
+.camera-cluster-painel-cabecalho {display:flex;align-items:center;justify-content:space-between;background:var(--camera-cluster-azul);color:#fff;padding:13px 15px;font-size:15px;font-weight:bold;flex-shrink:0;}
+.camera-cluster-painel-fechar {background:transparent;color:#fff;border:0;cursor:pointer;padding:3px 5px;font-size:15px;}
+.camera-cluster-painel-fechar:hover {opacity:.75;}
+.camera-cluster-painel-lista {max-height:280px;overflow-y:auto;padding:6px;}
+.camera-cluster-painel-linha {display:flex;align-items:center;width:calc(100% - 8px);padding:12px 10px;margin:4px;border:1px solid transparent;border-radius:6px;background:#F3F7FA;cursor:pointer;color:#263238;font-weight:bold;text-align:left;transition:background 150ms,border-color 150ms;}
+.camera-cluster-painel-linha:hover {background:#E3EFFB;border-color:rgba(25,118,210,.25);}
+.camera-cluster-painel-icone {color:var(--camera-cluster-azul);margin-right:12px;font-size:18px;}
+.camera-cluster-painel-texto {flex:1;font-size:13px;}
+.camera-cluster-painel-estrela {display:none;color:var(--camera-cluster-verde);margin-left:8px;}
+.camera-cluster-painel-linha.camera-cluster-favorita .camera-cluster-painel-icone {color:var(--camera-cluster-verde);}
+.camera-cluster-painel-linha.camera-cluster-favorita .camera-cluster-painel-estrela {display:inline-block;}
+.camera-cluster-cursor {cursor:pointer !important;}
+/* RESPONSIVIDADE - TABLETS */
+@media (min-width:768px) and (max-width:1100px) {
+    #barraPublicaCameras {max-width:calc(100% - 30px);}
+    .btnPublicoCamera {padding-left:9px;padding-right:9px;}
+}
+/* RESPONSIVIDADE - CELULARES */
+@media (max-width:767px) {
+    .popover {width:94vw !important;min-width:94vw !important;max-width:94vw !important;}
+    #imgFotoM {width:100% !important;height:auto !important;max-height:65vh;}
+    #textoCameraM {padding:9px 145px 9px 11px !important;font-size:12px !important;}
+    .btnFavoritoCamera {right:82px;width:29px;height:27px;}
+    .btnTopCameras {right:6px;padding:4px 7px;font-size:11px;}
+    #painelTopCameras {width:94vw;max-height:90vh;}
+    #cabecalhoTopCameras {min-height:46px;padding-left:12px;}
+    #tituloTopCameras {line-height:46px;font-size:15px;}
+    #resumoTopCameras {display:none;}
+    #btnFecharTopCameras {top:6px;right:6px;width:34px;height:34px;line-height:32px;}
+    #barraOpcoesTopCameras {min-height:78px;padding:6px;}
+    #abasTopCameras {display:block;padding-right:0;white-space:nowrap;}
+    .abaTopCamera {padding:6px 7px;margin-right:1px;font-size:10px;}
+    #btnAtualizarTopCameras {position:relative;right:auto;top:auto;display:block;width:100%;margin-top:6px;padding:5px;font-size:10px;}
+    #statusTopCameras {padding:6px 8px;font-size:10px;}
+    #listaCamerasMaisAcessadas {max-height:calc(90vh - 165px);padding:4px;}
+    .cameraMaisAcessada {width:calc(50% - 6px);height:155px;margin:3px;}
+    .cameraMaisAcessadaImagem,.cameraMaisAcessadaImagem img,.cameraMaisAcessadaCarregando {height:95px;}
+    .cameraMaisAcessadaInformacoes {height:60px;padding:5px 6px;}
+    .cameraMaisAcessadaDescricao {height:32px;font-size:9px;line-height:16px;}
+    .cameraMaisAcessadaRodape {left:6px;right:6px;bottom:4px;}
+    .cameraMaisAcessadaPosicao {left:4px;top:4px;min-width:24px;height:21px;line-height:21px;padding:0 4px;font-size:9px;}
+    .cameraStatusAoVivo,.cameraMaisAcessadaIndisponivel {right:4px;top:4px;padding:2px 4px;font-size:8px;}
+    #barraPublicaCameras {top:5px;left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:480px;gap:2px;padding:4px;border-radius:8px;}
+    #barraPublicaCameras .btnPublicoCamera {flex:1 1 25%;min-width:0;min-height:40px;padding:5px 2px;flex-direction:column;gap:3px;font-size:9px;}
+    .btnPublicoCamera .fa {font-size:16px;}
+    .textoBtnPublico {font-size:9px;}
+    #resumoPublicoCameras {position:absolute;top:57px;left:50%;transform:translateX(-50%);height:27px;padding:0 10px;margin:0;border:0;border-radius:14px;background:rgba(255,255,255,.96);box-shadow:0 2px 8px rgba(0,0,0,.18);font-size:9px;}
+    .camera-cluster-legenda {right:8px;top:105px;font-size:11px;min-width:110px;}
+    .camera-cluster-legenda-titulo {padding:8px 10px;}
+    .camera-cluster-legenda-simbolo {width:36px;height:36px;}
+    .camera-cluster-legenda-linha {min-height:30px;}
+    .camera-cluster-painel {width:320px;max-width:92%;}
+    .camera-cluster-painel-cabecalho {font-size:13px;}
+    .camera-cluster-painel-texto {font-size:12px;}
+}
+:root {--camera-radial-linha:#567b99;}
+#controlesAreaCameras {position:absolute;top:57px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 8px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18);font-size:11px;white-space:nowrap;color:#34454d;}
+.camera-filtro-area {border:0;border-radius:5px;padding:5px 8px;background:#edf3f8;color:#34454d;font-weight:600;cursor:pointer;}
+.camera-filtro-area.ativo {background:#1976d2;color:#fff;}
+#totalAreaFavoritas {color:#087b38;}
+@media(max-width:767px){#controlesAreaCameras {top:90px;font-size:10px;gap:4px;} .camera-filtro-area {padding:4px 5px;} .camera-cluster-legenda {top:145px;}}
+#ferramentasExtrasCameras{position:absolute;left:12px;top:110px;display:flex;flex-direction:column;gap:6px;z-index:1000}
+#ferramentasExtrasCameras button{display:flex;align-items:center;gap:8px;background:#fff;color:#0754a5;border:1px solid #dbe5ed;border-radius:7px;padding:9px 12px;font-size:12px;font-weight:700;box-shadow:0 3px 10px rgba(0,30,65,.15);transition:background .2s,color .2s}
+#ferramentasExtrasCameras button:hover,#ferramentasExtrasCameras button.ativo{background:#1976d2;color:#fff}
+#ferramentasExtrasCameras button .fa{font-size:15px}
+#previewFlutuanteCamera{position:absolute;width:230px;background:#fff;border:2px solid #fff;border-radius:10px;overflow:hidden;box-shadow:0 5px 20px rgba(0,30,65,.35);z-index:1100;pointer-events:none}
+.preview-camera-imagem{width:100%;height:130px;background:#edf2f6;overflow:hidden}
+#imgPreviewFlutuanteCamera{width:100%;height:100%;object-fit:contain}
+#descricaoPreviewFlutuanteCamera{padding:8px 10px;font-size:12px;font-weight:700;color:#0754a5;text-align:center}
+.painel-extra-cameras{position:absolute;background:#fff;border:1px solid #dbe5ed;border-radius:12px;box-shadow:0 6px 25px rgba(0,30,65,.25);overflow:hidden;z-index:2000}
+.cabecalho-extra-cameras{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0754a5;color:#fff;padding:12px 15px;font-size:13px;font-weight:700}
+.cabecalho-extra-cameras button{border:0;background:transparent;color:#fff;font-size:16px;padding:0 5px;cursor:pointer}
+#painelCamerasProximas{top:205px;left:12px;width:320px;max-width:calc(100% - 24px)}
+#listaCamerasProximas{max-height:340px;overflow-y:auto;padding:6px}
+.camera-proxima-linha{display:flex;align-items:center;width:100%;gap:10px;padding:12px 8px;border:0;border-bottom:1px solid #e7edf3;background:#fff;text-align:left;color:#334155;cursor:pointer}
+.camera-proxima-linha:hover{background:#edf6ff}
+.camera-proxima-icone{display:flex;align-items:center;justify-content:center;flex:0 0 34px;height:34px;border-radius:50%;background:#1976d2;color:#fff}
+.camera-proxima-linha.favorita .camera-proxima-icone{background:#19a653}
+.camera-proxima-descricao{flex:1;font-size:12px;font-weight:700}
+.camera-proxima-distancia{font-size:11px;color:#0754a5;font-weight:700;white-space:nowrap}
+#painelSequenciaFavoritas{top:50%;left:50%;transform:translate(-50%,-50%);width:620px;max-width:calc(100% - 24px)}
+#imagemSequenciaFavoritas{width:100%;background:#102c40;aspect-ratio:16/9;overflow:hidden}
+#imgSequenciaFavoritas{display:block;width:100%;height:100%;object-fit:contain}
+#descricaoSequenciaFavoritas{padding:10px;font-size:13px;font-weight:700;color:#0754a5;text-align:center}
+#controlesSequenciaFavoritas{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px 14px;flex-wrap:wrap}
+#controlesSequenciaFavoritas button{width:35px;height:35px;background:#1976d2;color:#fff;border:0;border-radius:6px;font-size:14px}
+#controlesSequenciaFavoritas button:hover{background:#0754a5}
+#contadorSequenciaFavoritas{font-size:12px;font-weight:700;color:#0754a5;padding:0 6px}
+#intervaloSequenciaFavoritas{border:1px solid #cbd5e1;border-radius:5px;padding:7px;color:#0754a5;font-size:12px;background:#fff}
+#progressoSequenciaFavoritas{height:5px;background:#e1edf6}
+#barraProgressoSequenciaFavoritas{height:100%;width:0;background:#1976d2;transition:width .2s linear}
+.mensagem-extra-cameras{padding:15px;text-align:center;color:#526675;font-size:12px}
+@media(max-width:767px){
+    #ferramentasExtrasCameras{top:140px;left:8px}
+    #ferramentasExtrasCameras button{width:37px;height:37px;justify-content:center;padding:0}
+    #ferramentasExtrasCameras button span:not(.fa){display:none}
+    #previewFlutuanteCamera{display:none!important}
+    #painelCamerasProximas{top:225px;left:8px;width:300px}
+    #listaCamerasProximas{max-height:35vh}
+    #painelSequenciaFavoritas{width:calc(100% - 20px)}
+    #controlesSequenciaFavoritas{gap:5px;padding:8px}
+    #controlesSequenciaFavoritas button{width:32px;height:32px}
+}
+@media(hover:none){
+    #previewFlutuanteCamera{display:none!important}
+}
+.acoes-cameras-proximas{display:flex;align-items:center;gap:10px}
+.acoes-cameras-proximas button{width:25px;height:25px;display:flex;align-items:center;justify-content:center;border-radius:5px;transition:background .2s}
+.acoes-cameras-proximas button:hover{background:rgba(255,255,255,.2)}
+#informacoesPrecisaoCamera{margin:10px 10px 5px;padding:10px;border:1px solid #dbe5ed;border-radius:8px;background:#f5f9fc}
+#statusPrecisaoCamera{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700}
+#statusPrecisaoCamera.precisao-excelente{color:#168b48}
+#statusPrecisaoCamera.precisao-boa{color:#1976d2}
+#statusPrecisaoCamera.precisao-moderada{color:#b7791f}
+#statusPrecisaoCamera.precisao-baixa{color:#c2410c}
+#statusPrecisaoCamera.precisao-manual{color:#0754a5}
+#margemPrecisaoCamera{margin-top:5px;font-size:11px;color:#526675}
+#orientacaoLocalizacaoCamera{margin-top:8px;padding-top:8px;border-top:1px solid #dbe5ed;color:#526675;font-size:11px;line-height:1.5}
+#orientacaoLocalizacaoCamera .fa{color:#1976d2;margin-right:3px}
+#resumoBuscaCamerasProximas{padding:8px 12px;color:#526675;font-size:11px;text-align:center}
+.camera-proxima-informacoes{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.camera-proxima-informacoes .camera-proxima-descricao{line-height:1.4}
+.camera-proxima-online{display:flex;align-items:center;gap:4px;color:#168b48;font-size:9px;font-weight:700}
+.camera-proxima-online .fa{font-size:7px}
+.camera-proxima-verificacao{color:#526675;font-size:9px;font-weight:700}
+.camera-proxima-distancia{background:#edf6ff;border-radius:5px;padding:5px 7px}
+#rodapeCamerasProximas{border-top:1px solid #e7edf3;padding:9px 10px;font-size:10px;color:#64748b;text-align:center;background:#f8fafc}
+#rodapeCamerasProximas .fa{color:#1976d2}
+#painelCamerasProximas{width:350px;max-height:calc(100% - 225px);overflow-y:auto}
+#listaCamerasProximas{max-height:320px}
+.camera-localizacao-arrastavel{cursor:grab!important}
+.camera-localizacao-arrastando{cursor:grabbing!important}
+@media(max-width:767px){
+    #painelCamerasProximas{width:310px;max-width:calc(100% - 16px);max-height:calc(100% - 245px)}
+    #informacoesPrecisaoCamera{margin:7px;padding:8px}
+    #listaCamerasProximas{max-height:30vh}
+    .camera-proxima-linha{padding:9px 6px}
+    #orientacaoLocalizacaoCamera{font-size:10px}
+}
+/* CORRECAO DO COMBO DA SEQUENCIA DE CAMERAS */
+#painelSequenciaFavoritas {
+    overflow: visible !important;
+    z-index: 1100 !important;
+}
+#painelSequenciaFavoritas .bootstrap-select {
+    overflow: visible !important;
+}
+#painelSequenciaFavoritas .bootstrap-select.open {
+    z-index: 1101 !important;
+}
+#painelSequenciaFavoritas .bootstrap-select .dropdown-menu {
+    z-index: 1102 !important;
+}
+#painelSequenciaFavoritas .bootstrap-select .dropdown-menu.inner {
+    position: static !important;
+    overflow-y: auto !important;
+}

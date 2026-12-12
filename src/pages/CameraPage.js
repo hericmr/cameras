@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Navbar, Footer, FullScreenImage } from '../components';
-import { UpdateProvider } from '../context/UpdateContext';
+import { FullScreenImage } from '../components';
 import cameras from '../assets/cameras_detailed.json';
 
 function CameraPage() {
@@ -57,63 +56,37 @@ function CameraPage() {
         navigate('/');
     };
 
-    if (isLoading) {
+    if (isLoading || !currentCamera) {
         return (
-            <UpdateProvider>
-                <div className="min-h-screen flex flex-col bg-black">
-                    <Navbar />
-                    <main className="flex-grow flex items-center justify-center">
-                        <div className="text-white text-center">
-                            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white mx-auto mb-4"></div>
-                            <p>Carregando câmera...</p>
-                        </div>
-                    </main>
-                    <Footer />
-                </div>
-            </UpdateProvider>
-        );
-    }
-
-    if (!currentCamera) {
-        return (
-            <UpdateProvider>
-                <div className="min-h-screen flex flex-col bg-black">
-                    <Navbar />
-                    <main className="flex-grow flex items-center justify-center">
-                        <div className="text-white text-center">
-                            <p className="text-xl mb-4">Câmera não encontrada</p>
-                            <p className="text-gray-400">Redirecionando para a página inicial...</p>
-                        </div>
-                    </main>
-                    <Footer />
-                </div>
-            </UpdateProvider>
+            <div className="min-h-screen flex items-center justify-center bg-black text-white text-center">
+                {isLoading ? (
+                    <div>
+                        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white mx-auto mb-4"></div>
+                        <p>Carregando câmera...</p>
+                    </div>
+                ) : (
+                    <div>
+                        <p className="text-xl mb-4">Câmera não encontrada</p>
+                        <p className="text-gray-400">Redirecionando para a página inicial...</p>
+                    </div>
+                )}
+            </div>
         );
     }
 
     return (
-        <UpdateProvider>
-            <div className="min-h-screen flex flex-col">
-                <Navbar />
-                <main className="flex-grow">
-                    {/* Conteúdo vazio - a câmera será exibida em fullscreen */}
-                </main>
-                <FullScreenImage
-                    imageUrl={currentCamera.url}
-                    title={currentCamera.neighborhood || currentCamera.street || currentCamera.camera_number || "Câmera"}
-                    close={closeFullScreen}
-                    onPreviousCamera={handlePreviousCamera}
-                    onNextCamera={handleNextCamera}
-                    hasPrevious={currentCameraIndex > 0}
-                    hasNext={currentCameraIndex < camerasList.length - 1}
-                    cameraData={currentCamera}
-                    cameraId={currentCamera.id.toString()}
-                />
-                <Footer />
-            </div>
-        </UpdateProvider>
+        <FullScreenImage
+            imageUrl={currentCamera.url}
+            title={currentCamera.neighborhood || currentCamera.street || currentCamera.camera_number || "Câmera"}
+            close={closeFullScreen}
+            onPreviousCamera={handlePreviousCamera}
+            onNextCamera={handleNextCamera}
+            hasPrevious={currentCameraIndex > 0}
+            hasNext={currentCameraIndex < camerasList.length - 1}
+            cameraData={currentCamera}
+            cameraId={currentCamera.id.toString()}
+        />
     );
 }
 
 export default CameraPage;
-

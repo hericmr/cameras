@@ -1,3 +1,4 @@
+import { cameraFrameUrl } from '../../../utils/cameraFrameUrl';
 import cameras from '../../../assets/cameras_detailed.json';
 import { Camera } from '../types';
 
@@ -7,7 +8,7 @@ export const cameraService = {
     },
 
     updateCameraUrl: (url: string): string => {
-        return `${url.split("&t=")[0]}&t=${Date.now()}`;
+        return cameraFrameUrl(url);
     },
 
     downloadCameraImage: async (imageUrl: string): Promise<void> => {

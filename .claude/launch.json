@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cameras",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "-s", "build", "-l", "4173"],
+      "port": 4173
+    },
+    {
+      "name": "cameras-ghpages",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "/tmp/claude-1000/-home-hericmr-Documentos-projetos-cameras/776255dc-21bc-4e3b-b6db-41793bce8437/scratchpad/ghpages", "-l", "4174"],
+      "port": 4174
+    }
+  ]
+}

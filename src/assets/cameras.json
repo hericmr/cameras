@@ -1501,7 +1501,8 @@
     },
     "530": {
         "lugar": "Lugar Desconhecido 486",
-        "url": "https://egov.santos.sp.gov.br/santosmapeada/css/img/cameras/cam3204/snap_c1.jpg?"
+        "camera_number": "CAM3204",
+        "url": "https://egov.santos.sp.gov.br/santosmapeada/Gestao/Cameras/MapaCamera/imagemCamera/7772"
     },
     "531": {
         "lugar": "Lugar Desconhecido 487",

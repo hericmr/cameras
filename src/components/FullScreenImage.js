@@ -194,7 +194,7 @@ function FullScreenImage({ imageUrl, close, title, onPreviousCamera, onNextCamer
                 {error && !frame && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 z-[10001]">
                         <div className="text-red-500 text-center p-4">
-                            <p>Erro ao carregar a imagem</p>
+                            <p>A imagem da câmera está indisponível.</p>
                             <button
                                 onClick={handleRefresh}
                                 className="mt-2 px-3 py-1 md:px-4 md:py-2 bg-red-600 text-white text-sm rounded hover:bg-red-700"

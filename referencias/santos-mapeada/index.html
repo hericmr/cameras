@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+        <title>SigSantosWeb</title>
+        <link href="//fonts.googleapis.com/css?family=Source+Sans Pro:200italic,200,300italic,300,400italic,400,600italic,600,700italic,700,900italic,900" rel="stylesheet" type="text/css" />
+        <link href="//fonts.googleapis.com/css?family=Source+Sans+Pro:400,700" rel="stylesheet" type="text/css" />
+        <link href="/santosmapeada/favicon.ico" rel="icon" type="image/ico" />
+        <link href="https://egov.santos.sp.gov.br/interface/css/hacks.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="https://egov.santos.sp.gov.br/interface/css/bootstrap/bootstrap.min.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="https://egov.santos.sp.gov.br/interface/css/bootstrap/bootstrap-theme.min.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="https://egov.santos.sp.gov.br/interface/css/bt-select.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="https://egov.santos.sp.gov.br/interface/css/bt-checkbox.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="https://egov.santos.sp.gov.br/interface/css/bt-geral.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="https://egov.santos.sp.gov.br/interface/css/datatables/dataTables.bootstrap.min.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="https://egov.santos.sp.gov.br/interface/css/datatables/buttons.bootstrap.min.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="https://cdn.jsdelivr.net/npm/ol@10.11.0/ol.css" rel="stylesheet" type="text/css" />
+        <link href="/santosmapeada/css/ol3-layerswitcher.css" media="all" type="text/css" rel="stylesheet" />
+        <link href="/santosmapeada/css/bootstrap-select.min.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/bootstrap-datetimepicker.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="https://use.fontawesome.com/releases/v5.6.1/css/all.css" rel="stylesheet" type="text/css" crossorigin="anonymous" />
+        <link href="/santosmapeada/css/animate.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/geral.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/Mapa/mapa.css?v=2026120102" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/Mapa/mapaVisualizacao3D.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/graficos.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/toastr.min.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/sidebar.css" rel="stylesheet" type="text/css" media="all" />
+        <!--<link href="/santosmapeada/css/styleotc.css" rel="stylesheet" type="text/css" media="all" />-->
+        <link href="/santosmapeada/css/dataTables.checkboxes.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/awesome-bootstrap-checkbox.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/fileuploader.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/jquery.lightbox-0.5.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/star-rating.min.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="/santosmapeada/css/themes/krajee-fas/theme.css" rel="stylesheet" type="text/css" media="all" />
+        <link rel="manifest" href="/santosmapeada/manifest.json" />
+        <script type="text/javascript" src="https://www.google.com/jsapi"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/jquery.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/hacks.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/bootstrap.min.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/bt-select.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/datatables/jquery.dataTables.min.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/datatables/dataTables.bootstrap.min.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/datatables/dataTables.buttons.min.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/datatables/buttons.bootstrap.min.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/datatables/buttons.colVis.min.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/datatables/buttons.html5.min.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/datatables/bt-datatables.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/jquery-dataTables-RodaQuadrada.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/jquery-meiomask.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/bt-geral.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/datetimepicker/moment-with-locales.min.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/datetimepicker/bootstrap-datetimepicker.min.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/geraGrafico.js"></script>
+        <!--<script type="text/javascript" src="/santosmapeada/js/ol/build/ol.js" defer="defer"></script>-->
+        <script src="https://cdn.jsdelivr.net/npm/ol@10.11.0/dist/ol.js" type="text/javascript"></script>
+        <script type="text/javascript" src="/santosmapeada/js/ol/build/ol3-layerswitcher.js?v=2026113002"></script>
+        <script type="text/javascript" src="/santosmapeada/js/proj4js/dist/proj4.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/29193.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/31983.js"></script>
+        <script>ol.proj.proj4.register(proj4);</script>
+        <script type="text/javascript" src="/santosmapeada/js/ol3-sidebar.js?v=2026113005"></script>
+        <script type="text/javascript" src="/santosmapeada/js/menu.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/bootstrap-select.min.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/i18n/defaults-pt_BR.min.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/toastr.min.js"></script>
+        <script src="/santosmapeada/js/mapa/mapa.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaWMS.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaHoverSnap.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaInterface.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaRealces.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaLegenda.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaImpressao.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/delaunator@5.0.1/delaunator.min.js"></script>        <script src="/santosmapeada/js/mapa/mapaVisualizacao3D.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaFerramentas.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaContagem.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaEstilos.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaPosicao.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaNavegacao.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaPWA.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaCotagem.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaSelecao.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaFerramentasAvancadas.js"></script>
+        <script src="/santosmapeada/js/mapa/mapaPesquisasDinamicas.js?v=2026120102"></script>
+        <script src="/santosmapeada/js/mapa/mapaInicializacao.js"></script>        
+        <!--<script type="text/javascript" src="/santosmapeada/js/mapa.js?v=2026120102"></script>-->
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/jquery-ui.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/ui-upload.js"></script>
+        <script type="text/javascript" src="https://egov.santos.sp.gov.br/interface/js/geral.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/Geral.js?v=2026113001"></script>
+        <script type="text/javascript" src="/santosmapeada/js/jquery-sidebar.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/fileuploader.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/dataTables.checkboxes.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/isotope.min.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/jquery.lightbox-0.5.min.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/bootstrap-maxlength.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/star-rating.min.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/themes/krajee-fas/theme.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/locales/pt-BR.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/printElement.js"></script>
+        <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.11.2/moment.min.js"></script>
+        <script type="text/javascript" src="//cdn.datatables.net/plug-ins/1.10.12/sorting/datetime-moment.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/5.0.5/signature_pad.umd.min.js"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-S8H6PRHJQW"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', 'G-S8H6PRHJQW');
+        </script>
+        <script type="text/javascript" src="/santosmapeada/js/Gestao/Cameras/MapaCamera.js"></script>
+        <script type="text/javascript" src="/santosmapeada/js/ol3-sidebar?v=2026113005.js"></script>
+        </head>
+    <body>
+        <!-- Inserir uma vez no template comum, antes dos scripts de inicializacao -->
+        <div id="sigNotifyOverlay"></div>
+        <script type="text/html" id="sigNotifyModelo"><div class="sig-notify toast" tabindex="-1"><div class="sig-notify-icon" aria-hidden="true"></div><div class="sig-notify-title"></div><div class="sig-notify-message"></div><div class="sig-notify-count"></div><div class="sig-notify-progress"></div></div></script>
+        <script type="text/html" id="sigRadarLocalModelo"><span class="sig-radar-local" role="status" aria-label="Carregando informações"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#479DBB" stroke-width=".9"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="6"/><path d="M2 20H38M20 2V38"/></g><g class="sig-radar-varredura"><path d="M20 20V2A18 18 0 0 1 38 20Z" fill="#5EDAFF" opacity=".35"/><path d="M20 20L38 20" stroke="#8CE6FF" stroke-width="1.5"/></g><circle cx="12" cy="14" r="1.8" fill="#8CE6FF"/><circle cx="28" cy="24" r="1.8" fill="#8CE6FF"/><circle cx="20" cy="20" r="1.7" fill="#FFFFFF"/></svg></span></script>
+        <div id="dialogRadarSigSantos" aria-hidden="true"><div class="sig-radar-caixa"><div class="sig-radar-container"><svg class="sig-radar-icone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#479DBB" stroke-width="0.8"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="6"/><path d="M2 20H38M20 2V38"/></g><g class="sig-radar-varredura"><path d="M20 20V2A18 18 0 0 1 38 20Z" fill="#5EDAFF" opacity=".30"/><path d="M20 20L38 20" stroke="#8CE6FF" stroke-width="1.5" stroke-linecap="round"/></g><circle class="sig-radar-ponto1" cx="12" cy="14" r="2" fill="#8CE6FF"/><circle class="sig-radar-ponto2" cx="28" cy="24" r="2" fill="#8CE6FF"/><circle cx="20" cy="20" r="1.7" fill="#FFFFFF"/></svg><div class="sig-radar-textos" role="status" aria-live="polite"><div id="tituloRadarSigSantos" class="sig-radar-titulo">Consultando SigSantos</div><div class="sig-radar-mensagem">Aguarde...</div></div></div></div></div>
+        <input type="hidden" id="OPENSYSTEM" value="1" />
+        <nav id="sigCabecalho" class="navbar navbar-fixed-top">
+            <div id="divCabecalho" class="sig-header">
+                <div class="sig-header-marca">
+                    <div id="logoSantosMapeada">
+                        <a href="/santosmapeada/" id="logoSigSantos" title="Página inicial do SigSantos">
+                            <img src="/santosmapeada/css/logos/logosantosmapeada.png" alt="Santos Mapeada" />
+                        </a>
+                    </div>
+                    <div class="sig-header-identidade">
+                        <h1 id="nomeMapa" class="labelBranco text-left"></h1>
+                    </div>
+                </div>
+                <div class="sig-header-direita">
+                    <a href="/santosmapeada/" id="sigHome" class="sig-header-home" title="Abrir dashboard" aria-label="Abrir dashboard">
+                        <i class="fa fa-home" aria-hidden="true"></i>
+                        <span>Início</span>
+                    </a>
+                    <div class="sig-header-usuario">
+                        <div class="sig-header-perfil">
+                            <span class="sig-header-avatar"><i class="fa fa-user" aria-hidden="true"></i></span>
+                            <div class="sig-header-identificacao">
+                                <span class="sig-header-legenda">Usuário conectado</span>
+                                <span id="nomeUsuario" title=""></span>
+                            </div>
+                        </div>
+                        <div id="divLogin" class="login">
+                            <button id="menuLogout" type="button" class="btn btn-info" title="Sair do SigSantos">
+                                <span class="sig-header-texto-botao">Sair</span>
+                                <span class="fa fa-sign-out-alt"></span>
+                            </button>
+                            <button id="menuLogin" type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown" title="Entrar no SigSantos" aria-haspopup="true" aria-expanded="false">
+                                <span class="sig-header-texto-botao">Entrar</span>
+                                <span class="fa fa-sign-in-alt"></span>
+                                <span class="caret"></span>
+                            </button>
+                            <ul id="ulLogin" class="dropdown-menu dropdown-menu-right">
+                                <li>
+                                    <div class="row">
+                                        <div class="col-sm-24">
+                                            <input type="text" placeholder="Usuário" class="form-control campoObrigatorio" maxlength="8" id="nome" />
+                                        </div>
+                                        <div class="col-sm-24">
+                                            <input type="password" placeholder="Senha" class="form-control campoObrigatorio" maxlength="30" id="pass" />
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <button id="btnLogin" class="btn btn-info btn-sm">
+                                                Entrar <span class="fa fa-sign-in-alt"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="sig-header-prefeitura">
+                        <a href="https://www.santos.sp.gov.br/" id="logoSantos" title="Prefeitura Municipal de Santos">
+                            <img src="https://www.santos.sp.gov.br/sites/all/themes/portal/css/img/logopms-branco.svg" alt="Prefeitura Municipal de Santos" />
+                        </a>
+                    </div>
+                </div>
+                <input type="hidden" id="SIGLASECRETARIA" value="" />
+            </div>
+            <div class="sig-header-borda"></div>
+        </nav>
+        <div id="miolo" class="">
+            
+<link href="/santosmapeada/css/Gestao/Cameras/MapaCamera.css" rel="stylesheet" type="text/css"/>
+<!-- <script type="text/javascript" src="https://egov.santos.sp.gov.br/santosmapeada/js/Gestao/Cameras/MapaCamera.js"></script>
+<script type="text/javascript" src="https://egov.santos.sp.gov.br/santosmapeada/js/ol3-sidebar.js"></script> -->
+<!-- <link href="/santosmapeada/css/Gestao/Cameras/MapaCamera.css" rel="stylesheet" type="text/css"/> -->
+<input type="hidden" id="USU_STLOGADO" value=""/>
+<input type="hidden" id="GRUPO" value=""/>
+<input type="hidden" id="MAPA" value=""/>
+<input type="hidden" id="CRITERIO" value=""/>
+<input type="hidden" id="ID" value=""/>
+<input type="hidden" id="criterioMapaIds"/>
+<div class="row altura-maxima">
+    <div class="col-md-24 altura-maxima">
+        <div id="sidebar" class="sidebar collapsed linkTelaCadastro">
+            <div class="sidebar-tabs">
+                <ul role="tablist">
+                    <li><a href="#divPesquisas" id="linkPesquisas" class="linkTelaCadastro" title="Pesquisas" role="tab"><i class="fa fa-search"></i></a></li>
+                    <li><a href="#divEstatisticas" id="linkEstatisticas" title="Estatística" role="tab"><i class="fa fa-bar-chart"></i></a></li>
+                    <li><a href="#divRelatorios" id="linkRelatorios" title="Relatórios" role="tab"><i class="fa fa-list-alt"></i></a></li>
+                    <li><a href="#divLegenda" id="linkLegenda" class="linkTelaCadastro" title="Legenda" role="tab"><i class="fa fa-map"></i></a></li>
+                    <li><a href="#divImprimirMapa" id="linkImprimirMapa" class="linkTelaCadastro" title="Imprimir / Exportar" role="tab"><i class="fa fa-print"></i></a></li>
+                    <li><a href="#divCriarPonto" id="linkCriarPonto" class="linkTelaCadastro" title="Criar Câmera" onclick="javascript;;" role="tab"><i class="fa fa-map-pin"></i></a></li>
+                    <li><a href="#divCadastro" id="linkCadastro" title="Cadastro" role="tab"><i class="fa fa-save"></i></a></li>
+                    <li><a href="#divTabelaAuxiliar" id="linkTabelaAuxiliar" class="linkTelaCadastro" title="Tabelas Auxiliares" role="tab"><i class="fa fa-gear"></i></a></li>
+                </ul>
+            </div>
+            <div class="sidebar-content">
+                <div class="sidebar-pane" id="divPesquisas">
+                    <div class="tab-pane fade in active">
+                        <div class="col-md-offset-1">
+                            <div class="row">
+                                <h3 class="col-md-24 text-center" style="color:white;">
+                                    <span class="fa fa-search"></span>
+                                    <label>&nbsp;Pesquisas</label>
+                                </h3>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-4 col-md-18 margem-topo">
+                                    <button class="btn btn-info" id="btnLimpar">
+                                        <span class="fa fa-eraser"></span>&nbsp;Limpar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-24 margem-topo margem-baixo">
+                                <ul class="nav nav-pills">
+                                    <li id="divPesquisasBAI" class="active"><a data-toggle="tab" href="#tabs-1">Bairro</a></li>
+                                    <li id="divPesquisasLOG"><a data-toggle="tab" href="#tabs-2">Logradouro</a></li>
+                                    <li id="divPesquisasAVANC"><a data-toggle="tab" href="#tabs-3">Avançada</a></li>
+                                </ul>
+                            </div>
+                            <div class="tab-content clearfix">
+                                <div class="tab-pane active" id="tabs-1">
+                                    <div id="divPesquisasBAI" class="moldura-tabela">
+                                        <div class="row">
+                                            <div id="comboBAIPesquisa" class="col-xs-23 col-xs-offset-1 col-md-22 margem-topo"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tabs-2">
+                                    <div id="divPesquisasLOG" class="moldura-tabela">
+                                        <div class="row">
+                                            <div id="comboLOG" class="col-xs-23 col-xs-offset-1 col-md-22 margem-topo"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tabs-3">
+                                    <div id="divPesquisasAVANC" class="moldura-tabela">
+                                        <div class="row">
+                                            <div id="comboTCAPesquisa" class="col-xs-11 col-xs-offset-1 col-md-11 margem-topo"></div>
+                                            <div id="comboSTAPesquisa" class="col-xs-11 col-xs-offset-1 col-md-11 margem-topo"></div>
+                                        </div>
+                                        <div class="row">
+                                            <div id="comboUORPesquisa" class="col-xs-23 col-xs-offset-1 col-md-23 margem-topo"></div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-xs-24 col-xs-offset-1 col-md-11 margem-topo">
+                                                <label for="CAM_STMURALHAPAULISTAFILTRO">Muralha Paulista</label>
+                                                <input type="checkbox" id="CAM_STMURALHAPAULISTAFILTRO" name="CAM_STMURALHAPAULISTAFILTRO" class="checkbox"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="moldura-tabela margem-topo margem-direita hidden-md hidden-lg">
+                                <div class="row">
+                                    <h4 class="col-md-24 text-center" style="color:white;">
+                                        <span class="fa fa-ok"></span>
+                                        <label>&nbsp;Confirma</label>
+                                    </h4>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-11 col-xs-offset-1 col-md-offset-1 col-md-10">
+                                        <button class="btn btn-info col-xs-24 col-md-24" id="btnRelatorios">
+                                            <span class="fa fa-list-alt"></span>&nbsp;Relatórios
+                                        </button>
+                                    </div>
+                                    <div class="col-xs-11 col-xs-offset-1 col-md-offset-1 col-md-10">
+                                        <button class="btn btn-info col-xs-24 col-md-24" id="btnMapa">
+                                            <span class="fa fa-globe"></span>&nbsp;Mapa
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row"><div class="margem-baixo"></div></div>
+                </div>
+                <div class="sidebar-pane sidebar-grid" id="divEstatisticas">
+                    <div class="row">
+                        <h3 class="col-md-18 text-center" style="color:white;">
+                            <span class="fa fa-bar-chart"></span>
+                            <label>&nbsp;Gráficos</label>
+                        </h3>
+                        <div class="col-sm-3 col-md-4 text-center margem-topo">
+                            <button class="btn btn-info" id="btnImprimirGraficos">
+                                <span class="glyphicon glyphicon-print"></span>&nbsp;Imprimir
+                            </button>
+                        </div>
+                    </div>
+                    <div id="divEstatisticasCamera">
+                        <div class="row">
+                            <div class="col-xs-23 col-xs-offset-1 col-md-offset-1 col-md-23">
+                                <div><label>Câmeras por Bairro</label></div>
+                                <div id="divGraficoCameraBairro"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-offset-1 col-md-11 margem-topo">
+                                <label>Câmeras por Status</label>
+                                <div id="divGraficoCameraStatus"></div>
+                            </div>
+                            <div class="col-md-offset-1 col-md-11 margem-topo">
+                                <label>Câmeras por Tipo</label>
+                                <div id="divGraficoCameraTipo"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row"><div class="margem-baixo"></div></div>
+                </div>
+                <div class="sidebar-pane sidebar-grid" id="divRelatorios">
+                    <div class="row">
+                        <div class="col-xs-24 col-md-18 text-center margem-topo">
+                            <h3 id="textoRelatorioCamera" class="col-md-18 text-center" style="color:white;">
+                                <span class="fa fa-list-alt"></span>
+                                <label>&nbsp;Relatório de Câmeras</label>
+                            </h3>
+                        </div>
+                    </div>
+                    <div id="divRelatorios">
+                        <div class="row">
+                            <div class="col-md-offset-1 col-md-22 margem-topo">
+                                <div class="moldura-tabela">
+                                    <div class="table-responsive">
+                                        <table id="Camera_Listagem" class="table table-striped table-bordered table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Nº</th>
+                                                    <th>Tipo de Câmera</th>
+                                                    <th>Ip</th>
+                                                    <th>Logradouro</th>
+                                                    <th>Cruzamento</th>
+                                                    <th>Bairro</th>
+                                                    <th>Status</th>
+                                                    <th>Unidade</th>
+                                                    <th>Data de instalação</th>
+                                                    <th>Detalhe</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-pane sidebar-grid" id="divLegenda">
+                    <div class="row">
+                        <div class="col-xs-24 col-md-24 text-center margem-topo">
+                            <h3 class="col-md-24 text-center" style="color:white;">
+                                <span class="fa fa-map"></span>
+                                <label>&nbsp;Legenda</label>
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-24 col-md-18" id="imgLegenda"></div>
+                    </div>
+                </div>
+                <div class="sidebar-pane sidebar-grid" id="divImprimirMapa">
+                    <div class="row">
+                        <div class="col-xs-24 col-md-24 text-center margem-topo">
+                            <h3 class="col-md-24 text-center" style="color:white;">
+                                <span class="fa fa-print"></span>
+                                <label>&nbsp;Impressão do Mapa</label>
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div id="divFormatoMapa" class="col-xs-15 col-xs-offset-1 col-md-13 margem-topo"></div>
+                    </div>
+                    <div class="row">
+                        <div id="divTipoMapa" class="col-xs-15 col-xs-offset-1 col-md-13 margem-topo"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-24 col-md-offset-1 col-md-22 text-center margem-topo margem-baixo">
+                            <button class="btn btn-info" id="btnImprimirMapa">
+                                <span class="fa fa-print"></span>&nbsp;Gerar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-pane sidebar-grid" id="divCriarPonto" style="width:0%"></div>
+                <div class="sidebar-pane sidebar-grid" id="divCadastro"></div>
+                <div class="sidebar-pane sidebar-grid" id="divTabelaAuxiliar"></div>
+            </div>
+        </div>
+        <div id="map" class="sidebar-map"></div>
+        <!-- LEGENDA DOS AGRUPAMENTOS -->
+        <div id="legendaClusterCameras" class="camera-cluster-legenda camera-cluster-oculto">
+            <button type="button" id="tituloLegendaCluster" class="camera-cluster-legenda-titulo" aria-expanded="false">
+                <span><i class="fa fa-map-marker"></i> Legenda</span>
+                <i id="setaLegendaCluster" class="fa fa-chevron-down"></i>
+            </button>
+            <div id="conteudoLegendaCluster" class="camera-cluster-legenda-conteudo camera-cluster-oculto">
+                <div class="camera-cluster-legenda-linha">
+                    <img id="simboloClusterTotal" class="camera-cluster-legenda-simbolo" alt="">
+                    <span>Agrupamento</span>
+                </div>
+                <div class="camera-cluster-legenda-linha">
+                    <img id="simboloClusterFavoritas" class="camera-cluster-legenda-simbolo" alt="">
+                    <span>Com favoritas</span>
+                </div>
+                <div class="camera-cluster-legenda-linha">
+                    <img id="simboloCameraIndividual" class="camera-cluster-legenda-simbolo" alt="">
+                    <span>Câmera individual</span>
+                </div>
+                <div class="camera-cluster-legenda-linha">
+                    <img id="simboloCameraFavorita" class="camera-cluster-legenda-simbolo" alt="">
+                    <span>Câmera favorita</span>
+                </div>
+            </div>
+        </div>
+        <!-- PAINEL DE CÂMERAS AGRUPADAS -->
+        <div id="listaClusterCameras" class="camera-cluster-painel camera-cluster-oculto">
+            <div class="camera-cluster-painel-cabecalho">
+                <span id="tituloListaClusterCameras"></span>
+                <button type="button" id="fecharListaClusterCameras" class="camera-cluster-painel-fechar" aria-label="Fechar">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div id="conteudoListaClusterCameras" class="camera-cluster-painel-lista"></div>
+        </div>
+        <!-- MODELO DE LINHA DO PAINEL -->
+        <div id="modeloLinhaClusterCamera" class="camera-cluster-oculto">
+            <button type="button" class="camera-cluster-painel-linha">
+                <i class="fa fa-video-camera camera-cluster-painel-icone"></i>
+                <span class="camera-cluster-painel-texto"></span>
+                <i class="fa fa-star camera-cluster-painel-estrela"></i>
+            </button>
+        </div>
+        <!-- INTERFACE PÚBLICA -->
+        <div id="barraPublicaCameras" style="display:none;">
+            <button type="button" id="btnPublicoCameras" class="btnPublicoCamera ativo" onclick="exibirMapaPublico();" title="Câmeras">
+                <span class="fa fa-video-camera"></span><span class="textoBtnPublico">Câmeras</span>
+            </button>
+            <button type="button" id="btnPublicoTop12" class="btnPublicoCamera" onclick="abrirPainelPublico('top');" title="TOP 12">
+                <span class="fa fa-trophy"></span><span class="textoBtnPublico">TOP 12</span>
+            </button>
+            <button type="button" id="btnPublicoFavoritas" class="btnPublicoCamera" onclick="abrirPainelPublico('favoritas');" title="Favoritas">
+                <span class="fa fa-star"></span><span class="textoBtnPublico">Favoritas</span>
+            </button>
+            <button type="button" id="btnPublicoRecentes" class="btnPublicoCamera" onclick="abrirPainelPublico('recentes');" title="Recentes">
+                <span class="fa fa-clock-o"></span><span class="textoBtnPublico">Recentes</span>
+            </button>
+            <span id="resumoPublicoCameras">
+                <span class="fa fa-circle"></span>
+                <span id="totalPublicoCameras">0 câmeras disponíveis</span>
+            </span>
+            <div id="controlesAreaCameras">
+                <span><strong id="totalAreaCameras">0</strong> na área · <strong id="totalAreaFavoritas">0</strong> favoritas</span>
+                <button type="button" id="filtroTodasCameras" class="camera-filtro-area ativo" aria-pressed="true">Todas</button>
+                <button type="button" id="filtroFavoritasCameras" class="camera-filtro-area" aria-pressed="false">Favoritas</button>
+            </div>
+        </div>
+        <div id="ferramentasExtrasCameras" style="display:none;">
+            <button type="button" id="btnCamerasProximas" title="Câmeras próximas à minha localização">
+                <span class="fa fa-location-arrow"></span>
+                <span>Próximas</span>
+            </button>
+            <button type="button" id="btnSequenciaFavoritas" title="Reproduzir câmeras favoritas">
+                <span class="fa fa-play-circle"></span>
+                <span>Sequência</span>
+            </button>
+        </div>
+        <div id="previewFlutuanteCamera" style="display:none;">
+            <div class="preview-camera-imagem">
+                <img id="imgPreviewFlutuanteCamera" alt="Imagem da câmera">
+            </div>
+            <div id="descricaoPreviewFlutuanteCamera"></div>
+        </div>
+        <div id="painelCamerasProximas" class="painel-extra-cameras" style="display:none;">
+            <div class="cabecalho-extra-cameras">
+                <span><i class="fa fa-location-arrow"></i>&nbsp;Câmeras próximas</span>
+                <div class="acoes-cameras-proximas">
+                    <button type="button" id="btnAtualizarLocalizacaoCamera" title="Obter novamente minha localização">
+                        <span class="fa fa-refresh"></span>
+                    </button>
+                    <button type="button" id="btnFecharCamerasProximas" title="Fechar">
+                        <span class="fa fa-times"></span>
+                    </button>
+                </div>
+            </div>
+            <div id="informacoesPrecisaoCamera" style="display:none;">
+                <div id="statusPrecisaoCamera">
+                    <span id="iconePrecisaoCamera" class="fa fa-crosshairs"></span>
+                    <span id="textoPrecisaoCamera"></span>
+                </div>
+                <div id="margemPrecisaoCamera"></div>
+                <div id="orientacaoLocalizacaoCamera">
+                    <span class="fa fa-hand-pointer-o"></span>
+                    Arraste o marcador azul para ajustar sua localização.
+                </div>
+            </div>
+            <div id="resumoBuscaCamerasProximas" style="display:none;"></div>
+            <div id="listaCamerasProximas"></div>
+            <div id="rodapeCamerasProximas">
+                <span class="fa fa-info-circle"></span>
+                Distâncias calculadas em linha reta.
+            </div>
+        </div>
+        <div id="painelSequenciaFavoritas" class="painel-extra-cameras" style="display:none;">
+            <div class="cabecalho-extra-cameras">
+                <span><i class="fa fa-star"></i>&nbsp;Sequência de favoritas</span>
+                <button type="button" id="btnFecharSequenciaFavoritas" title="Fechar">
+                    <span class="fa fa-times"></span>
+                </button>
+            </div>
+            <div id="imagemSequenciaFavoritas">
+                <img id="imgSequenciaFavoritas" alt="Imagem da câmera favorita">
+            </div>
+            <div id="descricaoSequenciaFavoritas"></div>
+            <div id="controlesSequenciaFavoritas">
+                <button type="button" id="btnAnteriorSequencia" title="Anterior">
+                    <span class="fa fa-step-backward"></span>
+                </button>
+                <button type="button" id="btnPausarSequencia" title="Pausar">
+                    <span class="fa fa-pause"></span>
+                </button>
+                <button type="button" id="btnProximaSequencia" title="Próxima">
+                    <span class="fa fa-step-forward"></span>
+                </button>
+                <span id="contadorSequenciaFavoritas">0/0</span>
+                <select id="intervaloSequenciaFavoritas" title="Intervalo entre câmeras">
+                    <option value="5">5 segundos</option>
+                    <option value="10" selected>10 segundos</option>
+                    <option value="15">15 segundos</option>
+                    <option value="30">30 segundos</option>
+                </select>
+            </div>
+            <div id="progressoSequenciaFavoritas">
+                <div id="barraProgressoSequenciaFavoritas"></div>
+            </div>
+        </div>
+        <div id="popup"></div>
+        <div class="row">
+            <div>
+                <div id="myposition" class="text-center">
+                    SIRGAS2000 - UTM23S
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="divFotos" class="fade col-md-24">
+    <div class="hidden-xs" style="color:black;width:100%;height:100%;">
+        <div class="row">
+            <img loading="lazy" class="hidden-xs" id="imgFotoC" src="https://egov.santos.sp.gov.br/santosmapeada/css/img/erro_camera.png" alt="Câmera on-line" width="100%" height="100%" onerror="this.onerror=null;this.src='https://egov.santos.sp.gov.br/santosmapeada/css/img/erro_camera.png';">
+        </div>
+        <div class="row" id="barraCameraC" style="color:black;">
+            <h5 class="hidden-xs" id="textoCameraC"></h5>
+            <button type="button" class="btnFavoritoCamera" onclick="gravarFavorito();event.stopPropagation();" title="Adicionar aos favoritos">
+                <span class="glyphicon glyphicon-star-empty favCameraIcon"></span>
+            </button>
+            <button type="button" class="btnTopCameras" onclick="abrirTopCameras();event.stopPropagation();">
+                <span class="fa fa-eye"></span>&nbsp;TOP 12
+            </button>
+        </div>
+    </div>
+    <div class="hidden-md hidden-lg" style="color:black;width:100%;height:100%;">
+        <div class="row">
+            <img loading="lazy" class="hidden-lg hidden-md" id="imgFotoM" src="https://egov.santos.sp.gov.br/santosmapeada/css/img/erro_camera.png" alt="Imagem câmera" width="100%" height="100%" onerror="this.onerror=null;this.src='https://egov.santos.sp.gov.br/santosmapeada/css/img/erro_camera.png';">
+        </div>
+        <div class="row" id="barraCameraM" style="color:black;">
+            <h6 class="hidden-lg hidden-md" id="textoCameraM"></h6>
+            <button type="button" class="btnFavoritoCamera" onclick="gravarFavorito();event.stopPropagation();" title="Adicionar aos favoritos">
+                <span class="glyphicon glyphicon-star-empty favCameraIcon"></span>
+            </button>
+            <button type="button" class="btnTopCameras" onclick="abrirTopCameras();event.stopPropagation();">
+                <span class="fa fa-eye"></span>&nbsp;TOP 12
+            </button>
+        </div>
+    </div>
+</div>
+<div id="fundoTopCameras" style="display:none;">
+    <div id="painelTopCameras">
+        <div id="cabecalhoTopCameras">
+            <span id="tituloTopCameras">
+                <span class="fa fa-video-camera"></span>&nbsp;Câmeras de Santos
+            </span>
+            <span id="resumoTopCameras">
+                <span id="totalVisualizacoesTop">0 visualizações</span>
+            </span>
+            <button type="button" id="btnFecharTopCameras" onclick="fecharTopCameras();" title="Fechar">
+                <span class="fa fa-times"></span>
+            </button>
+        </div>
+        <div id="barraOpcoesTopCameras">
+            <div id="abasTopCameras">
+                <button type="button" id="abaTop12" class="abaTopCamera ativa" onclick="selecionarAbaCameras('top');">
+                    <span class="fa fa-trophy"></span>&nbsp;TOP 12
+                </button>
+                <button type="button" id="abaRecentes" class="abaTopCamera" onclick="selecionarAbaCameras('recentes');">
+                    <span class="fa fa-clock-o"></span>&nbsp;Recentes
+                </button>
+                <button type="button" id="abaFavoritas" class="abaTopCamera" onclick="selecionarAbaCameras('favoritas');">
+                    <span class="fa fa-star"></span>&nbsp;Favoritas
+                </button>
+            </div>
+            <button type="button" id="btnAtualizarTopCameras" onclick="atualizarPainelCameras();" title="Atualizar câmeras">
+                <span class="fa fa-refresh"></span>&nbsp;Atualizar
+            </button>
+        </div>
+        <div id="statusTopCameras">
+            <span id="quantidadeAoVivoTop">
+                <span class="fa fa-circle"></span>&nbsp;0 ao vivo
+            </span>
+            <span class="separadorStatusTop">|</span>
+            <span id="quantidadeIndisponivelTop">0 indisponíveis</span>
+        </div>
+        <div id="listaCamerasMaisAcessadas"></div>
+    </div>
+</div>
+        </div>
+        <input type="hidden" id="X" value="" />
+        <input type="hidden" id="Y" value="" />
+        <div id="dialogTemplateErro" class="modal fade">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Fechar"><span aria-hidden="true">&times;</span></button>
+                        <h3 class="modal-title">Erro</h3>
+                    </div>
+                    <div class="modal-body"><p></p></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-info" data-dismiss="modal">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="dialogTemplateMensagem" class="modal fade">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Fechar"><span aria-hidden="true">&times;</span></button>
+                        <h3 class="modal-title"></h3>
+                    </div>
+                    <div class="modal-body"><p></p></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-info" data-dismiss="modal">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="dialogTemplatePergunta" class="modal fade">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header"><p class="modal-title"></p></div>
+                    <div class="modal-body"><p></p></div>
+                    <div class="modal-footer"></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="dialogInfo" role="dialog">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="submit" class="btn btn-info btn-default pull-right" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span></button>
+                        <h4 id="lblNomeDialog"></h4>
+                    </div>
+                    <div class="modal-body"></div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-info btn-default pull-left" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span>Fechar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modelos HTML estáticos do mapa -->
+        <script type="text/html" id="sigMapaModelo001"><div id="sigIndicadorCargaMapa" role="status" aria-live="polite"><div class="sigCargaLinha"><span class="sigCargaIcone"></span><span class="sigCargaTexto"></span></div><div class="sigCargaTrilho"><div class="sigCargaProgresso"></div></div></div></script>
+        <script type="text/html" id="sigMapaModelo002"><div id="sigImpressaoPainel" aria-label="Impressão" style="display:none"></div></script>
+        <script type="text/html" id="sigMapaModelo003"><button type="button" class="sigImpressaoFechar" aria-label="Fechar">×</button></script>
+        <script type="text/html" id="sigMapaModelo004"><strong class="sigMapaVisual001">Impressão do mapa</strong></script>
+        <script type="text/html" id="sigMapaModelo005"><div class="sigImpressaoConteudo"></div></script>
+        <script type="text/html" id="sigMapaModelo006"><label class="sigModoBase"><input type="checkbox" id="sigCapturaBase"> Incluir mapa base externo na impressão</label></script>
+        <script type="text/html" id="sigMapaModelo007"><div class="sigMapaVisual002">Legenda do PDF<select id="sigPosicaoLegendaPDF" class="form-control sigMapaVisual003"><option value="auto">Automática</option><option value="lateral">Lateral e complementares</option><option value="separada">Páginas separadas</option></select></div></script>
+        <script type="text/html" id="sigMapaModelo008"><div class="sigConfigPDF sigMapaVisual004"><div class="sigMapaVisual005">Título do mapa<input id="sigTituloPersonalizadoPDF" class="form-control" maxlength="100"></div><div class="sigMapaVisual005">Secretaria / subtítulo<input id="sigSubtituloPDF" class="form-control" maxlength="100"></div><div>Papel<select id="sigPapelPDF" class="form-control"><option>A4</option><option selected>A3</option><option>A2</option><option>A1</option><option>A0</option></select></div><div>Orientação<select id="sigOrientacaoPDF" class="form-control"><option value="L">Paisagem</option><option value="P">Retrato</option></select></div><div class="sigMapaVisual005">Qualidade nominal<select id="sigDpiPDF" class="form-control"><option value="96">Rápida - 96 DPI</option><option value="150">150 DPI</option><option value="200" selected>200 DPI</option><option value="300">300 DPI</option><option value="450">450 DPI</option></select></div><div class="sigMapaVisual006">Mapa de localização: sempre incluído</div></div></script>
+        <script type="text/html" id="sigMapaModelo009"><div class="sigMapaVisual007"></div></script>
+        <script type="text/html" id="sigMapaModelo010"><div class="sigFormatos"></div></script>
+        <script type="text/html" id="sigMapaModelo011"><strong></script>
+        <script type="text/html" id="sigMapaModelo012"><div></script>
+        <script type="text/html" id="sigMapaModelo013"><button id="sigImpressaoBotao" type="button" title="Impressão" aria-label="Impressão" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3"/><rect x="6" y="14" width="12" height="7"/><path d="M17 11h1"/></svg></button></script>
+        <script type="text/html" id="sigMapaModelo014"><div id="sigLegendaPainel" aria-label="Legenda interativa" style="display:none"></div></script>
+        <script type="text/html" id="sigMapaModelo015"><button class="sigLegendaFechar" type="button" aria-label="Fechar">×</button></script>
+        <script type="text/html" id="sigMapaModelo016"><strong class="sigMapaVisual008">Legenda</strong></script>
+        <script type="text/html" id="sigMapaModelo017"><div id="imgLegenda"></div></script>
+        <script type="text/html" id="sigMapaModelo018"><button id="sigLegendaBotao" type="button" title="Legenda interativa" aria-label="Legenda interativa" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5h12M9 12h12M9 19h12"/><rect x="3" y="4" width="2" height="2"/><rect x="3" y="11" width="2" height="2"/><rect x="3" y="18" width="2" height="2"/></svg></button></script>
+        <script type="text/html" id="sigMapaModelo019"><div>Nenhuma camada ativa.</div></script>
+        <script type="text/html" id="sigMapaModelo020"><div></div></script>
+        <script type="text/html" id="sigMapaModelo021"><div class="sigLegendaTitulo"></div></script>
+        <script type="text/html" id="sigMapaModelo022"><div>Consultando SigSantos…</div></script>
+        <script type="text/html" id="sigMapaModelo023"><img alt="Legenda da camada"></script>
+        <script type="text/html" id="sigMapaModelo024"><button type="button" class="sigLegendaCategoria"></button></script>
+        <script type="text/html" id="sigMapaModelo025"><img alt=""></script>
+        <script type="text/html" id="sigMapaModelo026"><span class="sigLegendaNome"></span></script>
+        <script type="text/html" id="sigMapaModelo027"><span class="sigLegendaOlho"></span></script>
+        <script type="text/html" id="sigMapaModelo028"><div id="barraFerramentasGlobaisMapa" role="toolbar" aria-label="Ferramentas do mapa"></div></script>
+        <script type="text/html" id="sigMapaModelo029"><button type="button"></button></script>
+        <script type="text/html" id="sigMapaModelo030"><div id="resultadoFerramentasGlobaisMapa" class="quadroContagemGlobal"></div></script>
+        <script type="text/html" id="sigMapaModelo031"><div class="cabecalhoContagemGlobal"><strong>Feições na área selecionada</strong><button type="button" title="Fechar" aria-label="Fechar">×</button></div><div class="corpoContagemGlobal"><table><thead><tr><th>Camada ativa</th><th>Objetos</th></tr></thead><tbody></tbody><tfoot><tr><td>Total</td><td id="totalContagemGlobal">0</td></tr></tfoot></table></div></script>
+        <script type="text/html" id="sigMapaModelo032"><tr></tr></script>
+        <script type="text/html" id="sigMapaModelo033"><td></td></script>
+        <script type="text/html" id="sigMapaModelo034"><td class="numeroContagemGlobal">Consultando...</td></script>
+        <script type="text/html" id="sigMapaModelo035"><tr><td colspan="2">Nenhuma camada consultável está ativa.</td></tr></script>
+        <script type="text/html" id="sigMapaModelo036"><div class="sigMapaVisual009">* Total parcial: algumas camadas não puderam ser consultadas.</div></script>
+        <script type="text/html" id="sigMapaModelo037"><div id="resultadoFerramentasGlobaisMapa"></div></script>
+        <script type="text/html" id="sigMapaModelo038"><div class="resumoCartaoContagem"><strong>0</strong><span>objetos encontrados</span></div></script>
+        <script type="text/html" id="sigMapaModelo039"><button type="button" class="sigLimparSelecao">Limpar seleção</button></script>
+        <script type="text/html" id="sigMapaModelo040"><th class="sigMapaVisual010">%</th></script>
+        <script type="text/html" id="sigMapaModelo041"><td class="colunaPercentualGlobal"><span class="textoPercentualGlobal">—</span><div class="barraPercentualGlobal"><span></span></div></td></script>
+        <script type="text/html" id="sigMapaModelo042"><div id="editorSLD_cabecalho"><div><strong>Editor de Simbologia</strong><small>SigSantos · Estilos das camadas ativas</small></div><button type="button" id="editorSLD_fechar">×</button></div><div id="editorSLD_corpo"><aside id="editorSLD_esquerda"><div id="editorSLD_esquerda_topo"><strong>Camadas ativas</strong><input id="editorSLD_busca" placeholder="Pesquisar camada..." autocomplete="off"></div><div id="editorSLD_lista"></div></aside><section id="editorSLD_direita"><div id="editorSLD_direita_topo"></div><div id="editorSLD_itens"></div></section></div><div id="editorSLD_rodape"><div id="editorSLD_status"></div><div id="editorSLD_acoes"><button type="button" id="editorSLD_restaurar">Restaurar tudo</button><button type="button" id="editorSLD_aplicar">Aplicar tudo</button></div></div></script>
+        <script type="text/html" id="sigMapaModelo043"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.5-3.3 1.7 1.7 0 0 1 1.3-2.7H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><circle cx="7.5" cy="11.5" r=".8" fill="currentColor"/><circle cx="10" cy="7.5" r=".8" fill="currentColor"/><circle cx="15" cy="7.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="11" r=".8" fill="currentColor"/></svg></script>
+        <script type="text/html" id="sigMapaModelo044"><div id="sigAvisoNavegacaoExterna">Selecione o destino no mapa. Pressione ESC para cancelar.</div></script>
+        <script type="text/html" id="sigMapaModelo045"><div id="sigPainelNavegacaoExterna"></div></script>
+        <script type="text/html" id="sigMapaModelo046"><div class="sigNavegacaoTitulo">Navegação externa</div></script>
+        <script type="text/html" id="sigMapaModelo047"><span></span></script>
+        <script type="text/html" id="sigMapaModelo048"><button type="button" id="sigBtnNavegacao" title="Navegação externa" aria-label="Navegação externa"></button></script>
+        <script type="text/html" id="sigMapaModelo049"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 5v9M8 10l4 4 4-4M10 19h4"/></svg></script>
+        <script type="text/html" id="sigMapaModelo050"><div id="sigPainelInstalacaoPwa"></div></script>
+        <script type="text/html" id="sigMapaModelo051"><img class="sigPwaIcone" alt=""></script>
+        <script type="text/html" id="sigMapaModelo052"><div class="sigPwaTitulo"></div></script>
+        <script type="text/html" id="sigMapaModelo053"><div class="sigPwaDescricao"></div></script>
+        <script type="text/html" id="sigMapaModelo054"><button type="button" class="sigPwaConfirmar">Instalar aplicativo</button></script>
+        <script type="text/html" id="sigMapaModelo055"><button type="button" class="sigPwaFechar">Fechar</button></script>
+        <script type="text/html" id="sigMapaModelo056"><button type="button" id="sigBtnInstalarMapa" title="Instalar este mapa" aria-label="Instalar este mapa"></button></script>
+        <script type="text/html" id="sigMapaModelo057"><div id="sigResultadoCotas"/></script>
+        <script type="text/html" id="sigMapaModelo058"><div id="sigPreviaCaptura" role="dialog" aria-label="Prévia da captura" class="sigMapaVisual011"></div></script>
+        <script type="text/html" id="sigMapaModelo059"><div class="sigMapaVisual012"><h4>Prévia da captura do mapa</h4><p>Área visível do mapa. Captura ilustrativa. Enquadramento ajustado ao formato de papel selecionado; confira os créditos da base.</p></div></script>
+        <script type="text/html" id="sigMapaModelo060"><p></script>
+        <script type="text/html" id="sigMapaModelo061"><img alt="Mapa capturado" class="sigMapaVisual013"></script>
+        <script type="text/html" id="sigMapaModelo062"><div class="sigMapaVisual014"></div></script>
+        <script type="text/html" id="sigMapaModelo063"><button type="button" class="btn btn-primary">Confirmar exportação</button></script>
+        <script type="text/html" id="sigMapaModelo064"><a class="btn btn-primary">Confirmar exportação</a></script>
+        <script type="text/html" id="sigMapaModelo065"><button type="button" class="btn btn-default">Cancelar</button></script>
+        <script type="text/html" id="sigMapaModelo066"><span></script>
+        <script type="text/html" id="sigMapaModelo067"><select aria-label="Camada de trabalho"></script>
+        <script type="text/html" id="sigMapaModelo068"><option></script>
+        <script type="text/html" id="sigMapaModelo069"><button type="button" title="Ferramentas cartográficas avançadas" aria-label="Ferramentas cartográficas avançadas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M6 15l5-6 4 4 6-8"/><path d="M17 5h4v4"/></svg></button></script>
+        <script type="text/html" id="sigMapaModelo070"><div class="sigExtraPainelInstancia" role="dialog" aria-label="Ferramentas avançadas"></script>
+        <script type="text/html" id="sigMapaModelo071"><div class="sigMapaVisual015">Ferramentas avançadas</div><div class="sigMapaVisual016">Camada cartográfica</div><div class="sigExtraCamada sigMapaVisual017"></div><div class="sigMapaVisual018">Funcionalidade</div><div class="sigExtraLista sigMapaVisual019"></div><label class="sigExtraDist sigMapaVisual020"><span class="sigMapaVisual021"><span class="sigRaioTitulo">Raio / distância</span><strong class="sigRaioValor sigMapaVisual022">35 px</strong></span><input class="sigExtraRaio sigMapaVisual023" type="range" min="10" max="80" value="35" aria-label="Raio ou distância em pixels"><span class="sigMapaVisual024"><span>10 px</span><span>80 px</span></span><span class="sigRaioAjuda sigMapaVisual025">Distância visual em pixels na escala atual.</span></label><div class="sigExtraMetricas sigMapaVisual026"><label><span class="sigExtraMetrosTitulo">Distâncias (m)</span> <input class="sigExtraMetros sigMapaVisual027" value="100,200,500"></label><label>Intervalo de cores (registros) <input class="sigExtraPasso sigMapaVisual028" type="number" min="1" step="1" value="20"></label><div class="sigNovos"><label>Raio de influência / busca (m) <input class="sigNovoRaio sigMapaVisual029" type="number" min="1" max="5000" value="30"></label><label>Intervalo de classificação <input class="sigNovoPasso sigMapaVisual029" type="number" min="0.01" value="20"></label></div><div class="sigExtraEscala sigMapaVisual030" style="display:none"></div><label>Quantidade de vizinhos <input class="sigExtraN sigMapaVisual028" type="number" min="1" max="1000" value="5"></label><label><input class="sigExtraRotulos" type="checkbox" checked> Mostrar valores</label><label><input class="sigExtraDensidade" type="checkbox"> Densidade por km²</label></div><div class="sigMapaVisual031"><button type="button" class="sigExtraAplicar">Aplicar</button><button type="button" class="sigExtraDesativar">Desativar</button><button type="button" class="sigExtraFechar">Fechar</button></div><div class="sigExtraAviso sigMapaVisual032" role="status"></div></script>
+        <script type="text/html" id="sigMapaModelo072"><select class="sigExtraModo" aria-label="Ferramenta"></script>
+        <script type="text/html" id="sigMapaModelo073"><div class="sigExtraGrade"></script>
+        <script type="text/html" id="sigMapaModelo074"><div class="sigExtraConfig"></script>
+        <script type="text/html" id="sigMapaModelo075"><div class="sigExtraResultado"></script>
+        <script type="text/html" id="sigMapaModelo076"><strong>Resultados</strong><div class="sigMapaVisual033">Toda a extensão da camada (filtros respeitados)</div></script>
+        <script type="text/html" id="sigMapaModelo077"><!DOCTYPE html><html><head><meta charset="utf-8"><title>Gerando mapa...</title><style>html,body{margin:0;padding:0;width:100%;height:100%;font-family:Arial,sans-serif;background:#f3f3f3;}body{display:flex;align-items:center;justify-content:center;}.box{background:#fff;padding:35px 50px;border:1px solid #ddd;box-shadow:0 2px 10px rgba(0,0,0,.15);text-align:center;}.titulo{font-size:18px;font-weight:bold;margin-bottom:12px;}.texto{font-size:13px;color:#555;}</style></head><body><div class="box"><div class="titulo">Gerando planta cartográfica...</div><div class="texto">Aguarde enquanto o mapa é preparado para impressão.</div></div></body></html></script>
+    </body>
+</html>

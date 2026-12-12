@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { cameraFrameUrl } from '../utils/cameraFrameUrl';
 
 // O servidor da prefeitura responde 503 quando recebe muitas requisições ao mesmo
 // tempo, então todas as câmeras compartilham uma fila com poucas requisições simultâneas.
@@ -60,9 +61,6 @@ function schedule(task) {
     pump();
 }
 
-// Remove qualquer query string existente (incluindo ?t=, &t=, etc)
-const getBaseUrl = (url) => url.split('?')[0];
-
 // Carrega quadros da câmera em segundo plano e devolve o próprio elemento <img>
 // já carregado, para ser exibido sem pedir a imagem de novo ao servidor (uma
 // segunda requisição pode levar 503 e deixar a imagem quebrada). Uma falha
@@ -79,7 +77,7 @@ export function useCameraFrame(url, { enabled = true, interval = 6000 } = {}) {
 
     const loadFrame = useCallback(() => {
         // Não empilha requisições se o servidor estiver lento
-        if (inFlightRef.current) return;
+        if (!enabled || !url || document.hidden || inFlightRef.current) return;
 
         const requestedFor = url;
         const token = {};
@@ -87,12 +85,12 @@ export function useCameraFrame(url, { enabled = true, interval = 6000 } = {}) {
 
         schedule((done) => {
             // Cancelado enquanto esperava na fila (saiu da tela, trocou de câmera...)
-            if (inFlightRef.current !== token || urlRef.current !== requestedFor) {
+            if (inFlightRef.current !== token || urlRef.current !== requestedFor || document.hidden) {
+                if (inFlightRef.current === token) inFlightRef.current = null;
                 done();
                 return;
             }
 
-            const frameUrl = `${getBaseUrl(url)}?t=${Date.now()}`;
             const img = new Image();
             let settled = false;
 
@@ -101,12 +99,13 @@ export function useCameraFrame(url, { enabled = true, interval = 6000 } = {}) {
                 settled = true;
                 clearTimeout(timeoutId);
                 done();
-                if (inFlightRef.current === token) inFlightRef.current = null;
-                // Ignora respostas de uma câmera anterior (ex.: após navegar para a próxima)
-                return urlRef.current === requestedFor;
+                if (inFlightRef.current !== token) return false;
+                inFlightRef.current = null;
+                return urlRef.current === requestedFor && !document.hidden;
             };
 
             img.onload = () => {
+                if (settled) return;
                 reportResult(true);
                 if (!finish()) return;
                 hasFrameRef.current = true;
@@ -129,9 +128,9 @@ export function useCameraFrame(url, { enabled = true, interval = 6000 } = {}) {
                 }
             };
             const timeoutId = setTimeout(() => img.onerror(), REQUEST_TIMEOUT);
-            img.src = frameUrl;
+            img.src = cameraFrameUrl(url);
         });
-    }, [url]);
+    }, [url, enabled]);
 
     // Reinicia o estado quando a câmera muda
     useEffect(() => {
@@ -147,23 +146,25 @@ export function useCameraFrame(url, { enabled = true, interval = 6000 } = {}) {
     }, [url]);
 
     useEffect(() => {
-        if (!enabled) return;
+        if (!enabled || !url) return;
 
         loadFrame();
+        document.addEventListener('visibilitychange', loadFrame);
         const intervalId = setInterval(loadFrame, interval);
         return () => {
+            document.removeEventListener('visibilitychange', loadFrame);
             clearInterval(intervalId);
             clearTimeout(retryTimeoutRef.current);
             inFlightRef.current = null;
         };
-    }, [enabled, interval, loadFrame]);
+    }, [enabled, url, interval, loadFrame]);
 
     const refresh = useCallback(() => {
+        if (!enabled || !url || document.hidden || inFlightRef.current) return;
         setIsLoading(true);
         clearTimeout(retryTimeoutRef.current);
-        inFlightRef.current = null;
         loadFrame();
-    }, [loadFrame]);
+    }, [enabled, url, loadFrame]);
 
-    return { frame, isLoading: isLoading || (enabled && !frame && !error), error, refresh };
+    return { frame, isLoading: Boolean(enabled && url && (isLoading || (!frame && !error))), error, refresh };
 }

@@ -13,8 +13,8 @@ interface CameraCardProps {
 const FALLBACK_IMAGE_URL = "https://github.com/hericmr/cameras/blob/main/public/logo.png?raw=true";
 
 export const CameraCard: React.FC<CameraCardProps> = ({ camera, onImageClick, index }) => {
-    const [imageSrc, setImageSrc] = useState(camera.url);
-    const [prevImageSrc, setPrevImageSrc] = useState(camera.url);
+    const [imageSrc, setImageSrc] = useState(() => cameraService.updateCameraUrl(camera.url));
+    const [prevImageSrc, setPrevImageSrc] = useState(imageSrc);
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [retryCount, setRetryCount] = useState(0);
     const [isMenuOpen, setIsMenuOpen] = useState(false);

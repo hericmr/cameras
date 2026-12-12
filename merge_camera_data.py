@@ -57,7 +57,7 @@ def merge_camera_data(json_data: Dict[str, Dict[str, Any]],
         url = camera_info.get('url', '')
         
         # Extract camera number from URL
-        camera_number = extract_camera_number_from_url(url)
+        camera_number = camera_info.get('camera_number') or extract_camera_number_from_url(url)
         
         # Start with existing JSON data (without lugar field)
         merged_camera = {
@@ -69,6 +69,13 @@ def merge_camera_data(json_data: Dict[str, Dict[str, Any]],
         if camera_number and camera_number in csv_data:
             csv_info = csv_data[camera_number]
             
+            original_id = csv_info.get('original_id', '').strip()
+            if original_id.isdecimal():
+                merged_camera['url'] = (
+                    'https://egov.santos.sp.gov.br/santosmapeada/Gestao/Cameras/'
+                    f'MapaCamera/imagemCamera/{original_id}'
+                )
+
             # Add all CSV fields to merged camera
             merged_camera.update({
                 'camera_number': csv_info.get('camera_number', ''),
