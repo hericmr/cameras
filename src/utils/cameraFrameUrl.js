@@ -6,7 +6,7 @@ export function cameraFrameUrl(url) {
     const frameUrl = new URL(url);
     if (frameUrl.href.startsWith(IMAGE_BASE)) {
         if (CAMERA_PROXY_URL) {
-            const proxyUrl = new URL(CAMERA_PROXY_URL);
+            const proxyUrl = new URL(CAMERA_PROXY_URL, window.location.origin);
             proxyUrl.searchParams.set('id', frameUrl.pathname.split('/').filter(Boolean).slice(-1)[0]);
             proxyUrl.searchParams.set('t', Date.now());
             return proxyUrl.href;
